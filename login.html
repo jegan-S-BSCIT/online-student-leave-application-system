@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login - Secure Access</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark min-h-screen flex flex-col font-display">
+<!-- Top Navigation Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#e7edf3] dark:border-slate-800 bg-white dark:bg-background-dark px-10 py-3">
+<div class="flex items-center gap-4 text-[#0d141b] dark:text-white">
+<div class="size-6 text-primary">
+<span class="material-symbols-outlined text-3xl">school</span>
+</div>
+<h2 class="text-[#0d141b] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">LeaveApp</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="flex items-center gap-9">
+<a class="text-[#0d141b] dark:text-slate-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="index.html">Home</a>
+<a class="text-[#0d141b] dark:text-slate-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="about.html">About</a>
+<a class="text-[#0d141b] dark:text-slate-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="guidelines.html">Help</a>
+</div>
+</div>
+</header>
+<main class="flex-1 flex items-center justify-center p-6">
+<div class="w-full max-w-[480px] bg-white dark:bg-slate-900 shadow-xl rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+<!-- Headline & Title -->
+<div class="pt-8 pb-4">
+<div class="flex justify-center mb-2">
+<span class="material-symbols-outlined text-primary text-4xl">lock_open</span>
+</div>
+<h1 class="text-[#0d141b] dark:text-white tracking-light text-[32px] font-bold leading-tight text-center">Login</h1>
+<h2 class="text-[#4c739a] dark:text-slate-400 text-sm font-medium leading-tight tracking-normal text-center uppercase">Secure Access Portal</h2>
+</div>
+<!-- Login Form -->
+<form id="loginForm" class="px-8 pt-4 pb-8 space-y-4">
+<div class="flex flex-col gap-1">
+<label class="text-[#0d141b] dark:text-slate-200 text-sm font-medium leading-normal px-1">University Email</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#4c739a]">mail</span>
+<input id="email" class="form-input flex w-full rounded-lg text-[#0d141b] dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-[#cfdbe7] dark:border-slate-700 bg-slate-50 dark:bg-slate-800 h-12 placeholder:text-[#4c739a] pl-10 pr-4 text-base font-normal" placeholder="name@university.edu" type="email" required/>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-[#0d141b] dark:text-slate-200 text-sm font-medium leading-normal px-1">Password</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#4c739a]">key</span>
+<input id="password" class="form-input flex w-full rounded-lg text-[#0d141b] dark:text-white focus:outline-0 focus:ring-2 focus:ring-primary/50 border border-[#cfdbe7] dark:border-slate-700 bg-slate-50 dark:bg-slate-800 h-12 placeholder:text-[#4c739a] pl-10 pr-4 text-base font-normal" placeholder="••••••••" type="password" required/>
+</div>
+</div>
+<!-- Remember Me & Forgot Password -->
+<div class="flex items-center justify-between px-1 py-1">
+<label class="flex items-center gap-2 cursor-pointer group">
+<input class="rounded border-slate-300 dark:border-slate-700 text-primary focus:ring-primary h-4 w-4 bg-slate-50 dark:bg-slate-800" type="checkbox"/>
+<span class="text-sm text-[#4c739a] dark:text-slate-400 group-hover:text-primary transition-colors">Remember Me</span>
+</label>
+<a class="text-sm font-medium text-primary hover:underline" href="forgot-password.html">Forgot Password?</a>
+</div>
+<!-- Primary Action Button -->
+<button id="loginBtn" class="w-full bg-primary hover:bg-primary/90 text-white font-bold py-3 px-4 rounded-lg shadow-md transition-all active:scale-[0.98] mt-4 flex items-center justify-center gap-2" type="submit">
+<span>Sign In</span>
+<span class="material-symbols-outlined text-lg">arrow_forward</span>
+</button>
+<!-- Registration Link -->
+<div class="text-center pt-6 border-t border-slate-100 dark:border-slate-800 mt-6">
+<p class="text-[#4c739a] dark:text-slate-400 text-sm">
+                        Don't have an account? 
+                        <a class="text-primary font-bold hover:underline ml-1" href="register.html">Register now</a>
+</p>
+</div>
+</form>
+</div>
+</main>
+<!-- Simple Footer Information -->
+<footer class="py-6 text-center">
+<p class="text-[#4c739a] dark:text-slate-500 text-xs flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-sm">verified_user</span>
+            Academic Project © 2024 Online Student Leave System
+        </p>
+</footer>
+<script src="https://cdn.socket.io/4.6.0/socket.io.min.js"></script>
+<script src="js/auth-utils.js"></script>
+<script src="js/socket-client.js"></script>
+<script src="js/login.js"></script>
+</body></html>

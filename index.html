@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Home Page - Student Leave System</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 w-full border-b border-solid border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-40">
+            <div class="flex h-16 items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="text-primary flex items-center justify-center">
+                        <span class="material-symbols-outlined text-3xl">fact_check</span>
+                    </div>
+                    <h2 class="text-lg font-bold leading-tight tracking-tight text-slate-900 dark:text-white">LeavePortal</h2>
+                </div>
+                <div class="flex items-center gap-8">
+                    <nav class="hidden md:flex items-center gap-8">
+                        <a class="text-sm font-medium hover:text-primary transition-colors text-slate-700 dark:text-slate-300" href="index.html">Home</a>
+                        <a class="text-sm font-medium hover:text-primary transition-colors text-slate-700 dark:text-slate-300" href="about.html">About</a>
+                        <a class="text-sm font-medium hover:text-primary transition-colors text-slate-700 dark:text-slate-300" href="guidelines.html">Guidelines</a>
+                    </nav>
+                    <button onclick="window.location.href='login.html'" class="flex min-w-[100px] cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold transition-all hover:bg-primary/90">
+                        <span>Login</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <main>
+        <!-- Hero Section -->
+        <div class="relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-40 py-16 md:py-24">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="flex flex-col gap-8">
+                        <div class="flex flex-col gap-4">
+                            <h1 class="text-slate-900 dark:text-white text-4xl md:text-5xl lg:text-6xl font-black leading-[1.1] tracking-tight">
+                                Streamlined Leave Management for Students
+                            </h1>
+                            <p class="text-slate-600 dark:text-slate-400 text-lg md:text-xl font-normal max-w-xl">
+                                Apply, track, and manage academic leave applications with ease. A unified platform for students, faculty, and administrators.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-4">
+                            <button onclick="window.location.href='login.html'" class="flex min-w-[160px] cursor-pointer items-center justify-center rounded-lg h-12 px-6 bg-primary text-white text-base font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform">
+                                <span>Get Started</span>
+                            </button>
+                            <button onclick="window.location.href='about.html'" class="flex min-w-[160px] cursor-pointer items-center justify-center rounded-lg h-12 px-6 border-2 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-base font-bold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                                <span>Learn More</span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="relative group">
+                        <div class="absolute -inset-4 bg-primary/10 rounded-xl blur-2xl group-hover:bg-primary/20 transition-all duration-500"></div>
+                        <div class="relative w-full aspect-video md:aspect-[4/3] rounded-xl overflow-hidden shadow-2xl bg-slate-200 dark:bg-slate-800 flex items-center justify-center">
+                            <div class="w-full h-full bg-center bg-no-repeat bg-cover" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCl6BSGeWNmLDMt42QTOntje2ILFD8G4xp6zvvwf5EsqkhWTqWTKdrVoWSb9TnjPuO7aXNCv69HbpelbsEcAWttNUX_9gEp9woAm5KYRkxb8zTRxeEZHvgQRlZGw06xY2Gf5ayQawCMcmBIoyFL0mJV9PJDyCpmRfZz4Of1bVqIRvkSUY1mF8zWpp-BD8nPjDr6FFeuFhm7QX0T5pJJzKFffh7uzyoSEdvPT9xhv9ChQgKjcDYDaBVbD_ikha8ygi4E_amLMATwL9s");'></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Portals Section Header -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-40 pt-10">
+            <div class="border-t border-slate-100 dark:border-slate-800 pt-10">
+                <h2 class="text-slate-900 dark:text-white text-3xl font-bold leading-tight tracking-tight">Explore User Portals</h2>
+                <p class="text-slate-500 dark:text-slate-400 mt-2">Tailored experiences for every member of the academic community.</p>
+            </div>
+        </div>
+        
+        <!-- Role Cards Grid -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-40 pb-20 pt-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Student Portal -->
+                <div class="flex flex-col gap-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-8 hover:shadow-xl hover:border-primary/30 transition-all group">
+                    <div class="flex h-14 w-14 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                        <span class="material-symbols-outlined text-3xl">school</span>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <h3 class="text-slate-900 dark:text-white text-xl font-bold">Student</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                            Submit leave applications, track approval status, and manage your academic leave balance efficiently.
+                        </p>
+                    </div>
+                    <div class="mt-auto">
+                        <a class="inline-flex items-center text-primary font-semibold text-sm hover:underline" href="login.html?role=student">
+                            Access Student Portal →
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Faculty Portal -->
+                <div class="flex flex-col gap-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-8 hover:shadow-xl hover:border-primary/30 transition-all group">
+                    <div class="flex h-14 w-14 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                        <span class="material-symbols-outlined text-3xl">group</span>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <h3 class="text-slate-900 dark:text-white text-xl font-bold">Faculty</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                            Review and approve student leave requests, monitor attendance patterns, and maintain student records.
+                        </p>
+                    </div>
+                    <div class="mt-auto">
+                        <a class="inline-flex items-center text-primary font-semibold text-sm hover:underline" href="login.html?role=faculty">
+                            Access Faculty Portal →
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Admin Portal -->
+                <div class="flex flex-col gap-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-8 hover:shadow-xl hover:border-primary/30 transition-all group">
+                    <div class="flex h-14 w-14 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
+                        <span class="material-symbols-outlined text-3xl">admin_panel_settings</span>
+                    </div>
+                    <div class="flex flex-col gap-2">
+                        <h3 class="text-slate-900 dark:text-white text-xl font-bold">Admin</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                            Manage users, generate comprehensive reports, configure system settings, and oversee all operations.
+                        </p>
+                    </div>
+                    <div class="mt-auto">
+                        <a class="inline-flex items-center text-primary font-semibold text-sm hover:underline" href="login.html?role=admin">
+                            Access Admin Portal →
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Features Section -->
+        <div class="bg-slate-50 dark:bg-slate-900/20 py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-40">
+                <div class="flex flex-col gap-12 lg:flex-row lg:items-center">
+                    <div class="lg:w-1/2 flex flex-col gap-6">
+                        <h2 class="text-slate-900 dark:text-white text-3xl md:text-4xl font-black leading-tight">
+                            Everything you need to manage leave efficiently
+                        </h2>
+                        <p class="text-slate-600 dark:text-slate-400 text-lg leading-relaxed">
+                            Our comprehensive platform streamlines the entire leave management process with modern tools and intuitive interfaces.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4">
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-primary">check_circle</span>
+                                <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Automated Notifications</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-primary">check_circle</span>
+                                <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Secure Cloud Storage</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-primary">check_circle</span>
+                                <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Analytics Dashboard</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="material-symbols-outlined text-primary">check_circle</span>
+                                <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Mobile Friendly UI</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="p-6 bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700">
+                            <span class="material-symbols-outlined text-primary mb-2">schedule</span>
+                            <h4 class="font-bold text-slate-900 dark:text-white">Real-time Tracking</h4>
+                            <p class="text-xs text-slate-500 mt-1">Monitor your application status instantly from any device.</p>
+                        </div>
+                        <div class="p-6 bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700">
+                            <span class="material-symbols-outlined text-primary mb-2">touch_app</span>
+                            <h4 class="font-bold text-slate-900 dark:text-white">Easy to Use</h4>
+                            <p class="text-xs text-slate-500 mt-1">Intuitive interface designed for all user levels.</p>
+                        </div>
+                        <div class="p-6 bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700">
+                            <span class="material-symbols-outlined text-primary mb-2">security</span>
+                            <h4 class="font-bold text-slate-900 dark:text-white">Secure & Private</h4>
+                            <p class="text-xs text-slate-500 mt-1">Your data is encrypted and protected at all times.</p>
+                        </div>
+                        <div class="p-6 bg-white dark:bg-slate-800 rounded-lg shadow-sm border border-slate-100 dark:border-slate-700">
+                            <span class="material-symbols-outlined text-primary mb-2">insights</span>
+                            <h4 class="font-bold text-slate-900 dark:text-white">Smart Analytics</h4>
+                            <p class="text-xs text-slate-500 mt-1">Generate detailed reports and insights on demand.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-40">
+            <div class="text-center">
+                <p class="text-slate-500 dark:text-slate-400 text-sm">
+                    © 2024 Online Student Leave Application System. Academic Project.
+                </p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

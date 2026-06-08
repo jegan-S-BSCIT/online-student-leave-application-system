@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Admin Dashboard - Leave Management System</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter"]
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display min-h-screen">
+    <div class="flex h-screen overflow-hidden">
+        <!-- Side Navigation -->
+        <aside class="w-64 flex-shrink-0 flex flex-col bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800">
+            <div class="p-6">
+                <div class="flex items-center gap-3 mb-8">
+                    <div class="bg-primary rounded-lg p-1.5">
+                        <span class="material-symbols-outlined text-white text-2xl">admin_panel_settings</span>
+                    </div>
+                    <span class="text-lg font-bold text-slate-900 dark:text-white leading-tight">Admin Panel</span>
+                </div>
+                <div class="flex flex-col gap-6">
+                    <div class="flex items-center gap-3 p-2">
+                        <div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-slate-200 bg-gradient-to-br from-primary to-blue-600 flex items-center justify-center text-white font-bold">AD</div>
+                        <div class="flex flex-col">
+                            <h1 id="adminName" class="text-slate-900 dark:text-white text-sm font-semibold truncate">Admin</h1>
+                            <p class="text-slate-500 dark:text-slate-400 text-xs truncate">System Administrator</p>
+                        </div>
+                    </div>
+                    <nav class="flex flex-col gap-1">
+                        <a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary" href="admin-dashboard.html">
+                            <span class="material-symbols-outlined text-[22px]">dashboard</span>
+                            <span class="text-sm font-medium">Dashboard</span>
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="admin-users.html">
+                            <span class="material-symbols-outlined text-[22px]">people</span>
+                            <span class="text-sm font-medium">User Management</span>
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="admin-applications.html">
+                            <span class="material-symbols-outlined text-[22px]">description</span>
+                            <span class="text-sm font-medium">All Applications</span>
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="admin-reports.html">
+                            <span class="material-symbols-outlined text-[22px]">analytics</span>
+                            <span class="text-sm font-medium">System Reports</span>
+                        </a>
+                        <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="admin-settings.html">
+                            <span class="material-symbols-outlined text-[22px]">settings</span>
+                            <span class="text-sm font-medium">Settings</span>
+                        </a>
+                    </nav>
+                </div>
+            </div>
+            <div class="mt-auto p-4 border-t border-slate-200 dark:border-slate-800">
+                <button id="logoutBtn" class="flex w-full items-center justify-center gap-2 rounded-lg py-2.5 px-4 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-sm font-semibold hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20 dark:hover:text-red-400 transition-all">
+                    <span class="material-symbols-outlined text-lg">logout</span>
+                    Log Out
+                </button>
+            </div>
+        </aside>
+        
+        <!-- Main Content Area -->
+        <div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+            <!-- Top Navbar -->
+            <header class="h-16 flex items-center justify-between px-8 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex-shrink-0">
+                <div class="flex items-center gap-4">
+                    <nav class="flex items-center gap-2 text-sm">
+                        <a class="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors" href="admin-dashboard.html">Admin</a>
+                        <span class="text-slate-300 dark:text-slate-600">/</span>
+                        <span class="text-slate-900 dark:text-white font-medium">Dashboard</span>
+                    </nav>
+                </div>
+                <div class="flex items-center gap-6">
+                    <div class="relative w-64">
+                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px]">search</span>
+                        <input class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-lg text-sm focus:ring-2 focus:ring-primary/20 placeholder:text-slate-400 dark:text-white" placeholder="Search..." type="text"/>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-primary relative">
+                            <span class="material-symbols-outlined text-[22px]">notifications</span>
+                            <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+                        </button>
+                        <button class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-primary">
+                            <span class="material-symbols-outlined text-[22px]">help</span>
+                        </button>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Scrollable Page Content -->
+            <main class="flex-1 overflow-y-auto p-8">
+                <!-- Page Heading -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                    <div>
+                        <h2 class="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">System Dashboard</h2>
+                        <p class="mt-1 text-slate-500 dark:text-slate-400 text-base">Complete overview of the leave management system</p>
+                    </div>
+                    <button id="exportBtn" class="flex items-center gap-2 px-5 py-2.5 bg-primary text-white text-sm font-bold rounded-lg hover:bg-primary/90 transition-shadow shadow-lg shadow-primary/20">
+                        <span class="material-symbols-outlined text-lg">download</span>
+                        Export Data
+                    </button>
+                </div>
+                
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="material-symbols-outlined text-blue-500 bg-blue-50 dark:bg-blue-900/20 p-2 rounded-lg">people</span>
+                            <span class="text-green-600 bg-green-50 dark:bg-green-900/20 dark:text-green-400 px-2 py-1 rounded text-xs font-bold">Active</span>
+                        </div>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Total Applications</p>
+                        <p id="totalApplications" class="text-3xl font-bold text-slate-900 dark:text-white mt-1">0</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="material-symbols-outlined text-amber-500 bg-amber-50 dark:bg-amber-900/20 p-2 rounded-lg">pending_actions</span>
+                            <span class="text-amber-600 bg-amber-50 dark:bg-amber-900/20 dark:text-amber-400 px-2 py-1 rounded text-xs font-bold">24h</span>
+                        </div>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Pending Requests</p>
+                        <p id="pendingApplications" class="text-3xl font-bold text-slate-900 dark:text-white mt-1">0</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="material-symbols-outlined text-green-500 bg-green-50 dark:bg-green-900/20 p-2 rounded-lg">check_circle</span>
+                            <span class="text-green-600 bg-green-50 dark:bg-green-900/20 dark:text-green-400 px-2 py-1 rounded text-xs font-bold">+12%</span>
+                        </div>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Total Students</p>
+                        <p id="totalStudents" class="text-3xl font-bold text-slate-900 dark:text-white mt-1">0</p>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                        <div class="flex justify-between items-start mb-4">
+                            <span class="material-symbols-outlined text-purple-500 bg-purple-50 dark:bg-purple-900/20 p-2 rounded-lg">trending_up</span>
+                            <span class="text-green-600 bg-green-50 dark:bg-green-900/20 dark:text-green-400 px-2 py-1 rounded text-xs font-bold">+5%</span>
+                        </div>
+                        <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Total Faculty</p>
+                        <p id="totalFaculty" class="text-3xl font-bold text-slate-900 dark:text-white mt-1">0</p>
+                    </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 mb-8">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Quick Actions</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <button onclick="window.location.href='admin-users.html'" class="flex flex-col items-center gap-2 p-4 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                            <span class="material-symbols-outlined text-3xl text-primary">person_add</span>
+                            <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Add User</span>
+                        </button>
+                        <button onclick="window.location.href='admin-applications.html'" class="flex flex-col items-center gap-2 p-4 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                            <span class="material-symbols-outlined text-3xl text-primary">description</span>
+                            <span class="text-sm font-medium text-slate-700 dark:text-slate-300">View Applications</span>
+                        </button>
+                        <button onclick="window.location.href='admin-reports.html'" class="flex flex-col items-center gap-2 p-4 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                            <span class="material-symbols-outlined text-3xl text-primary">analytics</span>
+                            <span class="text-sm font-medium text-slate-700 dark:text-slate-300">Generate Report</span>
+                        </button>
+                        <button onclick="window.location.href='admin-settings.html'" class="flex flex-col items-center gap-2 p-4 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+                            <span class="material-symbols-outlined text-3xl text-primary">settings</span>
+                            <span class="text-sm font-medium text-slate-700 dark:text-slate-300">System Settings</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Analytics & Activity -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Leave Type Distribution</h3>
+                        <div id="leaveTypeChart" class="space-y-3"></div>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Monthly Trends</h3>
+                        <div id="monthlyTrendsChart"></div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+                        <div class="p-6 border-b border-slate-200 dark:border-slate-800">
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Recent System Activity</h3>
+                        </div>
+                        <div id="recentActivity" class="p-6"></div>
+                    </div>
+                    <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Department Stats</h3>
+                        <div id="departmentStats" class="space-y-3"></div>
+                    </div>
+                </div>
+                            <div class="flex items-start gap-4 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+                                <span class="material-symbols-outlined text-purple-500">settings</span>
+                                <div class="flex-1">
+                                    <p class="text-sm font-semibold text-slate-900 dark:text-white">System Configuration Updated</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Leave policy settings modified - 1 hour ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="https://cdn.socket.io/4.6.0/socket.io.min.js"></script>
+    <script src="js/auth-utils.js"></script>
+    <script src="js/socket-client.js"></script>
+    <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

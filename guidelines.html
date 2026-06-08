@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Guidelines - Student Leave System</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b8cee",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+    <!-- Top Navigation Bar -->
+    <header class="sticky top-0 z-50 w-full border-b border-solid border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-40">
+            <div class="flex h-16 items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="text-primary flex items-center justify-center">
+                        <span class="material-symbols-outlined text-3xl">fact_check</span>
+                    </div>
+                    <h2 class="text-lg font-bold leading-tight tracking-tight text-slate-900 dark:text-white">LeavePortal</h2>
+                </div>
+                <div class="flex items-center gap-8">
+                    <nav class="hidden md:flex items-center gap-8">
+                        <a class="text-sm font-medium hover:text-primary transition-colors text-slate-700 dark:text-slate-300" href="index.html">Home</a>
+                        <a class="text-sm font-medium hover:text-primary transition-colors text-slate-700 dark:text-slate-300" href="about.html">About</a>
+                        <a class="text-sm font-medium text-primary" href="guidelines.html">Guidelines</a>
+                    </nav>
+                    <button onclick="window.location.href='login.html'" class="flex min-w-[100px] cursor-pointer items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold transition-all hover:bg-primary/90">
+                        <span>Login</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-16">
+        <div class="space-y-8">
+            <div class="text-center space-y-4">
+                <h1 class="text-4xl md:text-5xl font-black text-slate-900 dark:text-white">Leave Application Guidelines</h1>
+                <p class="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto">
+                    Important policies and procedures for leave applications
+                </p>
+            </div>
+            
+            <!-- Student Guidelines -->
+            <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-8 space-y-6">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary text-3xl">school</span>
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">For Students</h2>
+                </div>
+                
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Leave Types</h3>
+                    <ul class="space-y-3 text-slate-600 dark:text-slate-400">
+                        <li class="flex items-start gap-3">
+                            <span class="text-primary font-bold">•</span>
+                            <span><strong>Medical Leave:</strong> For illness or medical emergencies (requires medical certificate)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-primary font-bold">•</span>
+                            <span><strong>Casual Leave:</strong> For personal reasons (maximum 3 days per semester)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-primary font-bold">•</span>
+                            <span><strong>Emergency Leave:</strong> For unforeseen circumstances (requires explanation)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-primary font-bold">•</span>
+                            <span><strong>Duty Leave:</strong> For official college activities or competitions</span>
+                        </li>
+                    </ul>
+                    
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6">Application Process</h3>
+                    <ol class="space-y-3 text-slate-600 dark:text-slate-400 list-decimal list-inside">
+                        <li>Submit application at least 3 days in advance (except emergencies)</li>
+                        <li>Attach supporting documents (medical certificates, letters, etc.)</li>
+                        <li>Wait for class advisor approval</li>
+                        <li>Check application status regularly on your dashboard</li>
+                        <li>Receive email notification once approved or rejected</li>
+                    </ol>
+                    
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6">Important Notes</h3>
+                    <ul class="space-y-2 text-slate-600 dark:text-slate-400">
+                        <li class="flex items-start gap-3">
+                            <span class="text-amber-500">⚠️</span>
+                            <span>Leave requests should not exceed 75% attendance requirement</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-amber-500">⚠️</span>
+                            <span>Medical certificates must be from registered medical practitioners</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-amber-500">⚠️</span>
+                            <span>Retroactive leave applications may not be accepted</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Faculty Guidelines -->
+            <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-8 space-y-6">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary text-3xl">group</span>
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">For Faculty</h2>
+                </div>
+                
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">Approval Criteria</h3>
+                    <ul class="space-y-3 text-slate-600 dark:text-slate-400">
+                        <li class="flex items-start gap-3">
+                            <span class="text-primary font-bold">✓</span>
+                            <span>Verify student's current attendance percentage</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-primary font-bold">✓</span>
+                            <span>Check validity of supporting documents</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-primary font-bold">✓</span>
+                            <span>Consider academic schedule (exams, projects, presentations)</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-primary font-bold">✓</span>
+                            <span>Review leave history and patterns</span>
+                        </li>
+                    </ul>
+                    
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mt-6">Response Timeline</h3>
+                    <p class="text-slate-600 dark:text-slate-400">
+                        Faculty are expected to review and respond to leave applications within 48 hours of submission. Emergency requests should be handled within 24 hours.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- Admin Guidelines -->
+            <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-8 space-y-6">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary text-3xl">admin_panel_settings</span>
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">For Administrators</h2>
+                </div>
+                
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white">System Management</h3>
+                    <ul class="space-y-3 text-slate-600 dark:text-slate-400">
+                        <li class="flex items-start gap-3">
+                            <span class="text-primary font-bold">•</span>
+                            <span>Monitor overall system usage and performance</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-primary font-bold">•</span>
+                            <span>Generate periodic reports for department heads</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-primary font-bold">•</span>
+                            <span>Manage user accounts and access permissions</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-primary font-bold">•</span>
+                            <span>Configure leave policies and approval workflows</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="text-center space-y-4 pt-8">
+                <p class="text-slate-600 dark:text-slate-400">
+                    For additional support or queries, contact the academic office.
+                </p>
+                <button onclick="window.location.href='login.html'" class="inline-flex items-center justify-center rounded-lg h-12 px-8 bg-primary text-white font-bold hover:bg-primary/90 transition-all">
+                    Access the System
+                </button>
+            </div>
+        </div>
+    </main>
+    
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center">
+            <p class="text-slate-500 dark:text-slate-400 text-sm">
+                © 2024 Online Student Leave Application System. Academic Project.
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

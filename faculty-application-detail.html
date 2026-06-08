@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Leave Approval Detail View</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#2b8cee",
+                "background-light": "#f6f7f8",
+                "background-dark": "#101922",
+                "success": "#22c55e",
+                "danger": "#ef4444"
+              },
+              fontFamily: {
+                "display": ["Inter", "sans-serif"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined { font-size: 20px; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#0d141b] transition-colors duration-200">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden font-display">
+<!-- Top Nav Bar -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-[#e7edf3] dark:border-slate-800 bg-white dark:bg-slate-900 px-6 lg:px-40 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-4 text-[#0d141b] dark:text-white">
+<div class="size-6 text-primary">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path d="M44 11.2727C44 14.0109 39.8386 16.3957 33.69 17.6364C39.8386 18.877 44 21.2618 44 24C44 26.7382 39.8386 29.123 33.69 30.3636C39.8386 31.6043 44 33.9891 44 36.7273C44 40.7439 35.0457 44 24 44C12.9543 44 4 40.7439 4 36.7273C4 33.9891 8.16144 31.6043 14.31 30.3636C8.16144 29.123 4 26.7382 4 24C4 21.2618 8.16144 18.877 14.31 17.6364C8.16144 16.3957 4 14.0109 4 11.2727C4 7.25611 12.9543 4 24 4C35.0457 4 44 7.25611 44 11.2727Z"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-[-0.015em]">Leave Portal</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="hidden md:flex items-center gap-9">
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors dark:text-slate-300" href="faculty-dashboard.html">Dashboard</a>
+<a class="text-primary text-sm font-bold leading-normal border-b-2 border-primary pb-1" href="faculty-dashboard.html">Requests</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors dark:text-slate-300" href="faculty-students.html">Students</a>
+<a class="text-sm font-medium leading-normal hover:text-primary transition-colors dark:text-slate-300" href="faculty-history.html">Reports</a>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-slate-200" data-alt="Faculty profile picture avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBiBNWNLIDiyJXTOFIZzXsjkzMD4WjYrqDk2AyvqYcl6cP_pJfo_57MjyPoWx52azmMmy9T0SFD_eRzZCcYXTUCZkEKqkGZjSPzfJV28Jxj3GI4990zvXd0X5uP_M3J1wnjNChj0GVCtNuv1BgJGp4ukbpC-8le86-slAe4bF0qqhwmblfJ4OzW-DIh1526-U_AFCT--jAEblw5gO6Q8Ug4FFItShyMEk7Yv8HGR9DpftUU5p775m5yn6WLshmC8GCxlwI0EfCLkf8");'></div>
+</div>
+</header>
+<main class="flex-1 flex justify-center py-5">
+<div class="layout-content-container flex flex-col max-w-[1200px] w-full px-6 lg:px-10">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap gap-2 py-2">
+<a class="text-primary text-sm font-medium leading-normal hover:underline" href="faculty-dashboard.html">Leave Requests</a>
+<span class="text-slate-400 text-sm font-medium leading-normal">/</span>
+<span class="text-slate-500 dark:text-slate-400 text-sm font-medium leading-normal">Detail #LR-1024</span>
+</div>
+<!-- Page Heading -->
+<div class="flex flex-wrap justify-between items-center gap-4 py-6">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-3">
+<h1 class="text-[#0d141b] dark:text-white text-3xl font-black leading-tight tracking-tight">Leave Request Detail</h1>
+<span class="px-2.5 py-1 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-400 text-xs font-bold rounded-full uppercase tracking-wider border border-yellow-200 dark:border-yellow-800">Pending</span>
+</div>
+<p class="text-[#4c739a] dark:text-slate-400 text-sm">Submitted on Oct 24, 2023, 10:45 AM</p>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined">calendar_month</span>
+                        Conflict Calendar
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined">print</span>
+</button>
+</div>
+</div>
+<!-- Main Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Left Column: Details (66%) -->
+<div class="lg:col-span-2 space-y-6">
+<!-- Conflict Warning Banner -->
+<div class="flex items-center gap-4 p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl">
+<span class="material-symbols-outlined text-amber-600 dark:text-amber-400">warning</span>
+<div class="text-sm text-amber-800 dark:text-amber-200">
+<span class="font-bold">Attention:</span> Student has a "CS301 Data Structures" Lab exam on Oct 26th during this leave period.
+                        </div>
+</div>
+<!-- Student Profile Card -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6">
+<div class="flex flex-col sm:flex-row gap-6 items-start sm:items-center justify-between">
+<div class="flex gap-5 items-center">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-24 ring-4 ring-slate-50 dark:ring-slate-800" data-alt="Student profile headshot" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCSanczhfTxOYyINdAGO0Xtv25Uf3wMgHLDDd0jIq8VvUDzO_VDthfNBO05Mm7LbRtqsxLVmqKFu36xxFjcgqlqkk6JSYrRbnhgI8HGlsyQz8wHm7lx7SE1wzAlz55RP2w46mdVFECcsrA8OlyF4LNo5FjNuEyfOx8_MGd1lrzs2V94KoQjf-vG9TpqXRQYg1IsdoMZpi-qTHibGlms3nvS7FEigUUrmOIstBJz2bg4CPajLkZUUphtF5yWA0BpLuAHr_YTqELoyyg");'></div>
+<div class="flex flex-col">
+<h3 class="text-[#0d141b] dark:text-white text-2xl font-bold tracking-tight">Aditya Sharma</h3>
+<p class="text-[#4c739a] dark:text-slate-400 text-sm font-medium">Roll No: 2021CS105 | CS Dept, 3rd Year</p>
+<div class="mt-2 flex items-center gap-4">
+<div class="flex flex-col">
+<span class="text-xs text-slate-400 uppercase font-bold tracking-widest">Attendance</span>
+<span class="text-lg font-bold text-success">82%</span>
+</div>
+<div class="w-[1px] h-8 bg-slate-200 dark:bg-slate-700"></div>
+<div class="flex flex-col">
+<span class="text-xs text-slate-400 uppercase font-bold tracking-widest">CGPA</span>
+<span class="text-lg font-bold dark:text-white">8.42</span>
+</div>
+</div>
+</div>
+</div>
+<button class="px-4 py-2 bg-primary/10 text-primary text-sm font-bold rounded-lg hover:bg-primary/20 transition-colors">
+                                View Full Profile
+                            </button>
+</div>
+</div>
+<!-- Leave Info Panel -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+<div class="border-b border-slate-100 dark:border-slate-800 px-6 py-4 flex justify-between items-center bg-slate-50/50 dark:bg-slate-800/50">
+<h2 class="text-[#0d141b] dark:text-white text-lg font-bold">Leave Information</h2>
+<span class="text-primary font-bold text-sm bg-primary/10 px-3 py-1 rounded-full">Medical Leave</span>
+</div>
+<div class="p-6">
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-6 mb-8">
+<div>
+<p class="text-xs text-slate-400 uppercase font-bold tracking-widest mb-1">From</p>
+<p class="font-bold dark:text-white">Oct 25, 2023</p>
+</div>
+<div>
+<p class="text-xs text-slate-400 uppercase font-bold tracking-widest mb-1">To</p>
+<p class="font-bold dark:text-white">Oct 27, 2023</p>
+</div>
+<div>
+<p class="text-xs text-slate-400 uppercase font-bold tracking-widest mb-1">Duration</p>
+<p class="font-bold dark:text-white">3 Days</p>
+</div>
+<div>
+<p class="text-xs text-slate-400 uppercase font-bold tracking-widest mb-1">Status</p>
+<p class="font-bold text-yellow-600">Pending</p>
+</div>
+</div>
+<div class="space-y-3">
+<p class="text-xs text-slate-400 uppercase font-bold tracking-widest">Reason for Leave</p>
+<div class="bg-slate-50 dark:bg-slate-800/30 border border-slate-100 dark:border-slate-800 rounded-lg p-4 text-slate-700 dark:text-slate-300 leading-relaxed">
+                                    "I have been diagnosed with a severe viral fever and the doctor has advised strict bed rest for at least 3 days. I am attaching my medical certificate and prescription for your reference. I will catch up with the missed lectures through my peers once I return."
+                                </div>
+</div>
+</div>
+</div>
+<!-- Documents Section -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl">
+<div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800">
+<h2 class="text-[#0d141b] dark:text-white text-lg font-bold">Attachments</h2>
+</div>
+<div class="p-6">
+<div class="flex flex-col sm:flex-row gap-4">
+<div class="flex-1 group relative bg-slate-100 dark:bg-slate-800 rounded-lg aspect-video flex items-center justify-center overflow-hidden border-2 border-dashed border-slate-200 dark:border-slate-700">
+<div class="absolute inset-0 bg-cover bg-center opacity-50 blur-[2px]" data-alt="Medical certificate preview blurred background" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCSpZBliCXnvbGRfa5qLwUPpx4OTmoYqZE3qpwThd61dVE2T6C30ivZzPiEjLOopbScN1WjneVDqwjW8dw0asG-LV5NOUBOQpi_TECa5kNx_0u1Dtb_jIlwzzPB5AArUnqO6PGdGcOkAd8kcAeYbvmfPeigy-Ci3aVyA0kyCVqcJ5PGhUthrde5AjZySBQ5FvKKfQELSAhhfuz1m3W5eJExvbrUIHGbZls2m9q2kuGsVwSk0VMKMmh0Pvm-WqWZEN3JwQc6-vcx3_Y');"></div>
+<div class="relative flex flex-col items-center gap-2">
+<span class="material-symbols-outlined text-4xl text-primary">description</span>
+<p class="text-sm font-bold text-slate-700 dark:text-slate-200">Medical_Cert.pdf</p>
+<div class="flex gap-2 mt-2">
+<button class="px-3 py-1.5 bg-white dark:bg-slate-700 rounded shadow-sm text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined !text-sm">visibility</span> View
+                                            </button>
+<button class="px-3 py-1.5 bg-white dark:bg-slate-700 rounded shadow-sm text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined !text-sm">download</span> Download
+                                            </button>
+</div>
+</div>
+</div>
+<div class="flex-1 group relative bg-slate-100 dark:bg-slate-800 rounded-lg aspect-video flex items-center justify-center overflow-hidden border-2 border-dashed border-slate-200 dark:border-slate-700">
+<div class="absolute inset-0 bg-cover bg-center opacity-50" data-alt="Prescription scan preview" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuABScTYOwgS2U6p4c0TOykma_CFL7oFe9owZG4BfCpIIekakSkoJztd39Ei3Jt-Ez6S-OlejrWhHy3jA5CkILqE5v9uxIh5FZGhrVO1GjPl3hNd-g8EGHLaBYPgtogDcvKKnZNqUY3te2QF1dvdXiuS3ZwfuaPnThMWoxYPWALAx-WZ86cdoW2jiDNtcJCA3FoLANbfIEI4wIdrFgypUn4FivoEmSdJI_zSEt50z1TJIHC2qKaq4B5MiAHS478WYi10dUIOvWolwIg');"></div>
+<div class="relative flex flex-col items-center gap-2 bg-white/90 dark:bg-slate-900/90 p-3 rounded-lg shadow-xl">
+<p class="text-sm font-bold text-slate-700 dark:text-slate-200">Prescription.jpg</p>
+<button class="px-3 py-1.5 bg-primary text-white rounded text-xs font-bold">Zoom Preview</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Actions & History (33%) -->
+<div class="space-y-6">
+<!-- Action Sidebar -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-6 shadow-sm sticky top-24">
+<h2 class="text-[#0d141b] dark:text-white text-lg font-bold mb-4">Faculty Decision</h2>
+<div class="space-y-4">
+<div>
+<label class="block text-xs text-slate-400 uppercase font-bold tracking-widest mb-2">Faculty Remarks</label>
+<textarea class="w-full rounded-lg border-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-white focus:ring-primary focus:border-primary text-sm" placeholder="Add feedback or reason for your decision..." rows="4"></textarea>
+<div class="flex justify-end mt-1">
+<span class="text-[10px] text-slate-400">0 / 250 characters</span>
+</div>
+</div>
+<div class="flex flex-col gap-3 pt-2">
+<button onclick="if(confirm('Approve this leave request?')) { alert('Leave request approved!'); window.location.href='faculty-dashboard.html'; }" class="w-full flex items-center justify-center gap-2 py-3 bg-success text-white font-bold rounded-lg hover:bg-success/90 transition-transform active:scale-[0.98]">
+<span class="material-symbols-outlined">check_circle</span>
+                                    Approve Request
+                                </button>
+<button onclick="if(confirm('Reject this leave request?')) { alert('Leave request rejected!'); window.location.href='faculty-dashboard.html'; }" class="w-full flex items-center justify-center gap-2 py-3 bg-danger text-white font-bold rounded-lg hover:bg-danger/90 transition-transform active:scale-[0.98]">
+<span class="material-symbols-outlined">cancel</span>
+                                    Reject Request
+                                </button>
+<button onclick="window.location.href='faculty-dashboard.html'" class="w-full py-2 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-sm font-bold rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                                    Request Clarification
+                                </button>
+</div>
+</div>
+</div>
+<!-- Leave History Mini-Table -->
+<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+<div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800">
+<h2 class="text-[#0d141b] dark:text-white text-sm font-bold uppercase tracking-wider">Leave History</h2>
+</div>
+<div class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Entry 1 -->
+<div class="p-4 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-1">
+<span class="text-sm font-bold dark:text-white">Sep 12 - Sep 14</span>
+<span class="px-2 py-0.5 bg-green-100 text-green-700 text-[10px] font-black rounded uppercase">Approved</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-1">Personal: Family wedding in hometown...</p>
+</div>
+<!-- Entry 2 -->
+<div class="p-4 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-1">
+<span class="text-sm font-bold dark:text-white">Aug 05 - Aug 05</span>
+<span class="px-2 py-0.5 bg-red-100 text-red-700 text-[10px] font-black rounded uppercase">Rejected</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-1">Other: Workshop outside campus...</p>
+</div>
+<!-- Entry 3 -->
+<div class="p-4 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors cursor-pointer group">
+<div class="flex justify-between items-start mb-1">
+<span class="text-sm font-bold dark:text-white">Jul 20 - Jul 22</span>
+<span class="px-2 py-0.5 bg-green-100 text-green-700 text-[10px] font-black rounded uppercase">Approved</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 line-clamp-1">Medical: Severe migraine advisory...</p>
+</div>
+</div>
+<div class="p-4 bg-slate-50 dark:bg-slate-800/50 text-center">
+<a class="text-primary text-xs font-bold hover:underline" href="#">View All History (12)</a>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Meta -->
+<footer class="mt-12 py-8 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-sm text-slate-500">© 2023 Academic Management System. All rights reserved.</p>
+<div class="flex gap-6 text-sm text-slate-500 font-medium">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Help Center</a>
+<a class="hover:text-primary transition-colors" href="#">Support</a>
+</div>
+</footer>
+</div>
+</main>
+</div>
+</body></html>
